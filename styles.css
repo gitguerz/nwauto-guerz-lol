@@ -163,3 +163,54 @@ h1, h2 { font-weight: 800; letter-spacing: -0.02em; } /* heavy, tight headings t
 .hero h1 { font-weight: 700; } /* same for the main headline */
 @media (max-width: 420px) { .logo span { white-space: nowrap; letter-spacing: 0.14em; font-size: 0.66rem; } } /* keep the small "Auto Repair Center" line on one line on small phones */
 .hero-img { object-position: 25% center; } /* nudge the photo so Carmine and the customer sit to the right of the headline, not under it */
+
+/* ===== New Windsor Auto's own look: stamped license plates ===== */
+.nwauto { --plate-navy: #1B2D6B; --plate-gold: #F2B705; --plate-white: #FBF8EE; --asphalt: #22262B; --chrome-bolt: #C9CED6; --stamp: 'Chivo', 'Arial Black', sans-serif; background: #EEF0F3; } /* navy, gold and plate white, on asphalt */
+.nwauto h1, .nwauto h2, .nwauto .logo { font-family: var(--stamp); font-weight: 900; letter-spacing: -0.01em; } /* heavy stamped letters */
+.nwauto h2 { color: var(--plate-navy); } /* navy headings on light bands */
+.nwauto .visit h2 { color: #fff; } /* white on the dark visit band */
+.nwauto .hero-shade { background: linear-gradient(90deg, rgba(34, 38, 43, 0.92) 0%, rgba(34, 38, 43, 0.55) 45%, rgba(34, 38, 43, 0.05) 75%), linear-gradient(0deg, rgba(34, 38, 43, 0.95) 0%, rgba(34, 38, 43, 0) 55%); } /* asphalt shade */
+.nwauto .site-header, .nwauto .visit { background-color: var(--asphalt); } /* asphalt header and visit band */
+.nwauto .flag-stripe { height: 10px; background: linear-gradient(180deg, var(--plate-gold) 0 40%, var(--plate-navy) 40% 100%); } /* gold over navy, the colors of the plate */
+.nwauto .eyebrow, .nwauto .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--plate-navy); font-weight: 700; } /* plain navy labels */
+.nwauto .eyebrow-light { color: var(--plate-gold); } /* gold labels on dark */
+.nwauto .logo span { color: var(--plate-gold); } /* gold line under the name */
+
+/* "37 years" becomes a little plate in the hero */
+.nwauto .hero .rating { background: var(--plate-white); color: var(--plate-navy); border: 3px solid var(--plate-navy); border-radius: 8px; font-family: var(--stamp); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); } /* a small stamped plate */
+
+/* Each service is a license plate, bolted to the wall */
+.nwauto .prices { background-color: var(--asphalt); } /* dark shop wall */
+.nwauto .prices h2 { color: #fff; } /* white heading on dark */
+.nwauto .price-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; } /* plates in a grid */
+.nwauto .price-list li { position: relative; display: block; padding: 30px 22px 22px; border: 4px solid var(--plate-navy); border-radius: 12px; background: linear-gradient(180deg, var(--plate-white) 0 70%, #E9E2C9); box-shadow: inset 0 0 0 3px var(--plate-white), inset 0 0 0 5px var(--plate-navy), 0 6px 0 rgba(0, 0, 0, 0.35); text-align: center; } /* the plate with its raised double border */
+.nwauto .price-list li::before { content: "NEW WINDSOR"; position: absolute; top: 10px; left: 0; right: 0; font-family: var(--stamp); font-weight: 900; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--plate-navy); } /* the town name across the top, like a state name */
+.nwauto .price-list li::after { content: ""; position: absolute; top: 12px; left: 16px; right: 16px; height: 8px; background: radial-gradient(circle, var(--chrome-bolt) 0 3.5px, #7C838D 4px, transparent 4.5px) 0 0 / 8px 8px no-repeat, radial-gradient(circle, var(--chrome-bolt) 0 3.5px, #7C838D 4px, transparent 4.5px) 100% 0 / 8px 8px no-repeat; } /* two chrome bolts in the top corners */
+.nwauto .price-list .name { display: block; font-family: var(--stamp); font-weight: 900; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; letter-spacing: 0.02em; color: var(--plate-navy); text-shadow: 0 1px 0 #fff, 0 -1px 0 rgba(0, 0, 0, 0.25); } /* embossed letters */
+.nwauto .svc-desc { color: #3E4559; } /* dark text on the plate */
+.nwauto .prices .price-note { color: #E4E7EC; } /* light note on the dark wall */
+.nwauto .cut-img { border-radius: 8px; border: 8px solid var(--plate-navy); box-shadow: 0 0 0 4px var(--plate-gold), 0 20px 40px rgba(0, 0, 0, 0.4); } /* photo framed in navy and gold */
+
+/* Plain panels, navy buttons */
+.nwauto .service-card, .nwauto .fact, .nwauto .steps li, .nwauto .review { border: 0; box-shadow: none; border-radius: 8px; } /* plain panels */
+.nwauto .service-card { background: #fff; border-top: 6px solid var(--plate-gold); } /* gold edge */
+.nwauto .service-card:hover { transform: none; } /* no hover lift */
+.nwauto .btn-primary { background: var(--plate-navy); box-shadow: none; } /* navy button */
+.nwauto .btn-primary:hover { background: #12204F; } /* darker on hover */
+.nwauto .hero .btn-primary, .nwauto .site-header .btn-primary, .nwauto .visit .btn-primary { background: var(--plate-gold); color: var(--asphalt); } /* gold buttons on dark */
+.nwauto .steps li::before { background: var(--plate-navy); } /* navy number disc */
+.nwauto .review::before { color: var(--plate-gold); } /* gold stars */
+.nwauto .text-link { color: var(--plate-navy); } /* navy links */
+.nwauto .phone { color: var(--plate-gold); } /* gold phone number on dark */
+.nwauto .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.nwauto .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .nwauto .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .nwauto .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--asphalt); } /* dark Directions */
+  .nwauto .action-bar .action-main { background: var(--plate-gold); color: var(--asphalt); } /* gold Call button */
+  .nwauto { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .nwauto .hero .btn-row { display: none; } /* the bottom bar already has these */
+}
