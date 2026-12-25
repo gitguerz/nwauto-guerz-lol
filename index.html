@@ -1,30 +1,15 @@
 <!DOCTYPE html>
-<!-- Tells the browser this is a modern HTML5 page -->
 <html lang="en">
-<!-- Page language is English, for screen readers and search engines -->
 <head>
-  <!-- Head holds info about the page, not visible content -->
-  <meta charset="utf-8">
-  <!-- Lets the page show any character -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Makes the page fit phone screens instead of zooming out -->
-  <meta name="robots" content="noindex, nofollow">
-  <!-- Keeps this concept out of Google so it never competes with the real shop -->
-  <title>New Windsor Auto Repair Center — Website Concept by Guerz</title>
-  <!-- Text shown on the browser tab -->
-  <meta name="description" content="A homepage concept for New Windsor Auto Repair Center on Windsor Highway in New Windsor, NY, designed by Guerz.">
-  <!-- Short summary for link previews -->
-  <meta name="theme-color" content="#111A2C">
-  <!-- Tints the phone browser bar to match the header -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Opens the connection to Google Fonts early so fonts load faster -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@800;900&family=Inter:wght@400;600;700&display=swap">
-  <!-- Loads two fonts: Archivo for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css?v=2">
-  <!-- Loads all the site's styles from one shared file -->
-  <!-- The block below is business info written for Google, not for people: it helps the shop show up in Maps and search once this is its real site. Values come from its Google listing. -->
+  <meta charset="utf-8">                                                       <!-- text encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
+  <title>New Windsor Auto Repair Center | Concept by Guerz</title>             <!-- tab title -->
+  <meta name="description" content="Concept homepage for New Windsor Auto Repair Center, Carmine's shop at 363 Windsor Hwy in New Windsor, NY. Tell him what it sounds like; he explains it before any work starts."> <!-- search snippet -->
+  <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"> <!-- condensed for the manual headings, Barlow to read -->
+  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,272 +23,120 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "12:00" }
     ]
   }
-  </script>
-  <!-- End of the business info for Google -->
+  </script> <!-- facts for search engines and maps -->
 </head>
-<body class="nwauto">
-  <!-- Body holds everything people see -->
+<body>
+  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the shop's official site. The car and its sounds are made in code, not recordings.</p> <!-- honest banner -->
 
-  <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Hidden link that appears on keyboard focus so keyboard users can jump past the nav -->
-
-  <p class="concept-banner">Concept homepage by <a href="https://guerz.lol">Guerz</a>. Not New Windsor Auto Repair Center's official site.</p>
-  <!-- Honest label so nobody mistakes this for the real site -->
-
-  <header class="site-header">
-    <!-- Top bar with the name and navigation -->
-    <div class="header-inner wrap">
-      <!-- Keeps the header content in the centered column -->
-      <a class="logo" href="#top">New Windsor<span>Auto Repair Center</span></a>
-      <!-- The shop's name, which links back to the top -->
-      <nav aria-label="Main">
-        <!-- Main navigation, labeled for screen readers -->
-        <a class="nav-link" href="#services">Services</a>
-        <!-- Jumps to the services -->
-        <a class="nav-link" href="#reviews">Reviews</a>
-        <!-- Jumps to the reviews -->
-        <a class="nav-link" href="#visit">Visit</a>
-        <!-- Jumps to the address and hours -->
-        <a class="btn btn-primary" href="tel:+18455612222">Call 845-561-2222</a>
-        <!-- Tapping on a phone starts a call -->
-      </nav>
-    </div>
+  <header class="top">
+    <a class="brand" href="#main">New Windsor <b>Auto Repair Center</b></a>        <!-- name -->
+    <nav class="nav" aria-label="Main">
+      <a href="#noise">What's that noise?</a>
+      <a href="#fix">What he fixes</a>
+      <a href="#visit">Hours &amp; visit</a>
+    </nav>
+    <p class="open-badge" id="open-badge">Open Mon to Sat</p>                     <!-- the script turns this into open or closed -->
+    <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>         <!-- phone -->
   </header>
-  <div class="flag-stripe" aria-hidden="true"></div>
-  <!-- Checkered-flag strip under the header -->
 
   <main id="main">
-    <!-- Main content; the skip link lands here -->
-
-    <section id="top" class="hero">
-      <!-- First screen: full-width photo with the headline on top -->
-      <img class="hero-img" src="images/hero.jpg" alt="A veteran mechanic explaining a repair to a customer beside a car in the shop" width="1600" height="900">
-      <!-- Hero photo; width and height stop the page jumping while it loads -->
-      <div class="hero-shade"></div>
-      <!-- Dark gradient over the photo so the white text stays readable -->
-      <div class="hero-text wrap">
-        <!-- The words that sit on top of the photo -->
-        <p class="rating">In business for 37 years</p>
-        <!-- Years-in-business badge -->
-        <h1>Your hometown mechanic on Windsor Highway.</h1>
-        <!-- The one main headline of the page -->
-        <p class="lead">Carmine explains what's wrong and what it takes before a wrench ever turns, then fixes it with top-quality parts. Here, you're a person, not a number.</p>
-        <!-- Intro paragraph -->
-        <div class="btn-row">
-          <!-- Row of two buttons -->
-          <a class="btn btn-primary btn-lg" href="tel:+18455612222">Call the shop</a>
-          <!-- Main action: start a phone call -->
-          <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=363+Windsor+Hwy+New+Windsor+NY+12553">Get directions</a>
-          <!-- Second option: open directions -->
+    <!-- HERO: tap a part, hear the noise, read what it usually means -->
+    <section class="hero" id="noise" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">What's that noise?</h1>
+        <p class="hint" id="hint">Tap a part on the car to hear it. Sound on.</p>  <!-- what to do -->
+        <div class="chips" role="group" aria-label="Pick a noise">                 <!-- the same five noises, as buttons -->
+          <button type="button" class="chip" data-part="pads">Squeal when braking</button>
+          <button type="button" class="chip" data-part="rotor">Grinding when braking</button>
+          <button type="button" class="chip" data-part="cv">Clicking on turns</button>
+          <button type="button" class="chip" data-part="starter">Click, won't start</button>
+          <button type="button" class="chip" data-part="tire">Thump that speeds up</button>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-line" id="hand-on">Point with my hand</button> <!-- camera -->
+          <a class="btn btn-orange" href="tel:+18455612222">Describe it to Carmine</a>       <!-- the real action -->
+        </div>
+        <p class="lede">Carmine explains what's wrong and what it takes before he starts on your car. Start here: find the sound yours is making.</p>
+        <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+      </div>
+      <div class="bay">                                                              <!-- the drawing and the readout -->
+        <canvas id="car" aria-label="A car drawn like a service manual, with five parts marked. Pick a noise to hear it and see the part."></canvas>
+        <div class="readout" id="readout" aria-live="polite">                        <!-- what the noise usually means -->
+          <p class="readout-kicker" id="r-part">Pick a noise</p>
+          <h2 id="r-title">He'll tell you what it is before he fixes it.</h2>
+          <p id="r-body">Five common sounds are marked on the car. Each one plays a rough version of the noise and says what usually causes it.</p>
+          <p class="readout-wait" id="r-wait"></p>
         </div>
       </div>
     </section>
 
-    <ul class="facts wrap" aria-label="Quick facts">
-      <!-- Four quick-fact cards, pulled up over the hero's bottom edge -->
-      <li class="fact"><span class="fact-label">Open</span><span class="fact-value">Mon – Sat</span></li>
-      <!-- Days and hours -->
-      <li class="fact"><span class="fact-label">Since</span><span class="fact-value">37 years in business</span></li>
-      <!-- How long they have been open -->
-      <li class="fact"><span class="fact-label">Parts</span><span class="fact-value">Top quality only</span></li>
-      <!-- Parts promise from reviews -->
-      <li class="fact"><span class="fact-label">Find us</span><span class="fact-value">363 Windsor Hwy</span></li>
-      <!-- Address -->
-    </ul>
-
-    <section class="services wrap" aria-labelledby="why-title">
-      <!-- Why people pick New Windsor Auto, as four cards -->
-      <p class="eyebrow">Why New Windsor Auto</p>
-      <!-- Small label above the heading -->
-      <h2 id="why-title">Know before we start.</h2>
-      <!-- Section heading -->
-      <div class="card-grid">
-        <!-- Grid of cards that stack on phones -->
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Explained first</h3>
-          <!-- Card heading -->
-          <p>Carmine helps you understand what's wrong and what needs doing before work begins.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Quality parts</h3>
-          <!-- Card heading -->
-          <p>Only top-quality parts go into your car, so the fix lasts.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Decades of know-how</h3>
-          <!-- Card heading -->
-          <p>An experienced mechanic with an answer for just about anything on four wheels, or two.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Treated like family</h3>
-          <!-- Card heading -->
-          <p>Customers who have been coming back for years, and bringing their parents too.</p>
-          <!-- Card text -->
-        </article>
-      </div>
+    <!-- THE PROMISE, in a customer's exact words -->
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title" class="visually-hidden">How Carmine works</h2>
+      <blockquote>
+        <p>"He is an experienced auto mechanic with an array of knowledge to help you understand what is wrong and what needs to be done before he even starts work on your car…"</p>
+        <cite>Luba P., Google review</cite>
+      </blockquote>
     </section>
 
-    <section id="services" class="prices" aria-labelledby="services-title">
-      <!-- Dark band with the services list -->
-      <div class="prices-inner wrap">
-        <!-- Two columns: services and a photo -->
-        <div class="prices-text">
-          <!-- Left column -->
-          <p class="eyebrow eyebrow-light">Services</p>
-          <!-- Small label -->
-          <h2 id="services-title">What we fix.</h2>
-          <!-- Section heading -->
-          <ul class="price-list">
-            <!-- The list of services -->
-            <li><span class="name">Diagnostics and repair</span><span class="svc-desc">Find the real problem, then fix it right.</span></li>
-            <!-- Diagnostics -->
-            <li><span class="name">Engine work</span><span class="svc-desc">Starters, engines and rebuilds.</span></li>
-            <!-- Engine work -->
-            <li><span class="name">Tires and flats</span><span class="svc-desc">Cars, and even scooters.</span></li>
-            <!-- Tires and flats -->
-            <li><span class="name">Routine maintenance</span><span class="svc-desc">Keep it running at its best.</span></li>
-            <!-- Maintenance -->
-          </ul>
-          <p class="price-note">Call the shop for a quote or to bring your car in.</p>
-          <!-- Note about prices -->
-        </div>
-        <img class="cut-img" src="images/work.jpg" alt="A mechanic in gloves installing a new starter motor in a car engine" width="1200" height="1500" loading="lazy">
-        <!-- Tire work photo -->
-      </div>
+    <!-- WHAT HE FIXES -->
+    <section class="fix" id="fix" aria-labelledby="fix-title">
+      <h2 id="fix-title">What he fixes</h2>
+      <ol class="manual">                                                             <!-- a service manual's contents page -->
+        <li><b>Diagnosis</b><span>Find the real problem first, then explain it to you</span></li>
+        <li><b>Brakes</b><span>Pads, rotors, the squeal and the grind</span></li>
+        <li><b>Starting and charging</b><span>Batteries, starters, the dreaded click</span></li>
+        <li><b>Engine work</b><span>From a rough idle to the big jobs</span></li>
+        <li><b>Tires and flats</b><span>Cars, and even scooters</span></li>
+        <li><b>Maintenance</b><span>Oil, filters and the rest of the list</span></li>
+      </ol>
+      <p class="fix-note">Every job uses top-quality parts. Call for a quote before you bring it in.</p>
     </section>
 
-    <section class="inside wrap" aria-labelledby="inside-title">
-      <!-- Shop photo with the three-step process -->
-      <img class="inside-img" src="images/shop.jpg" alt="A small-town auto repair shop bay with a car on a lift" width="1200" height="1600" loading="lazy">
-      <!-- Tall shop photo -->
-      <div class="inside-text">
-        <!-- Right column -->
-        <p class="eyebrow">Getting it fixed</p>
-        <!-- Small label -->
-        <h2 id="inside-title">Easy as 1, 2, 3.</h2>
-        <!-- Section heading -->
-        <ol class="steps">
-          <!-- Numbered list of steps -->
-          <li><strong>Call the shop.</strong> 845-561-2222. Tell us what's going on.</li>
-          <!-- Step one -->
-          <li><strong>Get a straight answer.</strong> We'll explain what it needs and what it costs.</li>
-          <!-- Step two -->
-          <li><strong>Back on the road.</strong> 363 Windsor Highway, Monday through Saturday.</li>
-          <!-- Step three -->
-        </ol>
-        <a class="btn btn-primary btn-lg" href="tel:+18455612222">Call 845-561-2222</a>
-        <!-- Button at the end of the steps -->
+    <!-- REVIEWS: exact words, honest count -->
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">From the people who keep coming back</h2>
+      <p class="count"><b>17 of 25</b> Google reviews give five stars.</p>
+      <div class="tickets">
+        <blockquote class="ticket"><p>"Carmine is a class act. Very professional and only uses top quality parts. It was nice to not feel like a "number" but a person who matters."</p><cite>Google review</cite></blockquote>
+        <blockquote class="ticket"><p>"Helped me with my flat tire on my scooter when no one else would."</p><cite>Joseph R., Google review</cite></blockquote>
+        <blockquote class="ticket"><p>"Carmine went above and beyond for my mother. He's been taking great, personal care of her for years."</p><cite>Joseph G., Google review</cite></blockquote>
+        <blockquote class="ticket"><p>"Very reputable and honest……Great Mechanic"</p><cite>Carol H., Google review</cite></blockquote>
       </div>
+      <a class="more" href="https://www.google.com/maps?cid=10053462340650113517">Read every review on Google</a>
     </section>
 
-    <section id="reviews" class="reviews" aria-labelledby="reviews-title">
-      <!-- Real customer quotes from Google -->
-      <div class="wrap">
-        <!-- Centered column -->
-        <p class="eyebrow">Reviews</p>
-        <!-- Small label -->
-        <h2 id="reviews-title">People who keep coming back.</h2>
-        <!-- Section heading -->
-        <div class="card-grid">
-          <!-- Grid of review cards -->
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"Carmine is a class act."</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"Very professional and only uses top quality parts."</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"He's been taking great, personal care of her for years."</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-        </div>
-        <div class="link-row">
-          <!-- Two review links side by side -->
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=New+Windsor+Auto+Repair+Center+363+Windsor+Hwy+New+Windsor+NY">Read all reviews on Google</a>
-          <!-- Link to the full list of reviews -->
-          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJ89DOKhMt3YkR7Zk3ubsShYs">Leave a review</a>
-          <!-- Opens Google's write-a-review box for the shop -->
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div>
+        <h2 id="visit-title">Bring it in</h2>
+        <p class="addr">363 Windsor Hwy<br>New Windsor, NY 12553</p>
+        <p>Call first and tell him what it's doing. The noise you heard up top is a good place to start.</p>
+        <div class="visit-actions">
+          <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=New+Windsor+Auto+Repair+Center,+363+Windsor+Hwy,+New+Windsor,+NY">Directions</a>
         </div>
       </div>
-    </section>
-
-    <section id="visit" class="visit" aria-labelledby="visit-title">
-      <!-- Dark band with address, phone and hours -->
-      <div class="visit-inner wrap">
-        <!-- Two columns -->
-        <div class="visit-text">
-          <!-- Left column -->
-          <p class="eyebrow eyebrow-light">Visit</p>
-          <!-- Small label -->
-          <h2 id="visit-title">Bring it in.</h2>
-          <!-- Section heading -->
-          <address>363 Windsor Hwy<br>New Windsor, NY 12553</address>
-          <!-- Street address -->
-          <p>Easy to reach from Vails Gate, Newburgh and Cornwall.</p>
-          <!-- Street address -->
-          <p><a class="phone" href="tel:+18455612222">845-561-2222</a></p>
-          <!-- Phone number that starts a call -->
-          <div class="btn-row">
-            <!-- Buttons -->
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=363+Windsor+Hwy+New+Windsor+NY+12553">Get directions</a>
-            <!-- Opens directions in Maps -->
-            <a class="btn btn-ghost" href="tel:+18455612222">Call now</a>
-            <!-- Second way to call -->
-          </div>
-        </div>
-        <dl class="hours-table">
-          <!-- Hours as a list of day and time pairs -->
-          <div class="hours-row"><dt>Monday</dt><dd>8:30 AM – 5 PM</dd></div>
-          <!-- Monday -->
-          <div class="hours-row"><dt>Tuesday</dt><dd>8:30 AM – 5 PM</dd></div>
-          <!-- Tuesday -->
-          <div class="hours-row"><dt>Wednesday</dt><dd>8:30 AM – 5 PM</dd></div>
-          <!-- Wednesday -->
-          <div class="hours-row"><dt>Thursday</dt><dd>8:30 AM – 5 PM</dd></div>
-          <!-- Thursday -->
-          <div class="hours-row"><dt>Friday</dt><dd>8:30 AM – 5 PM</dd></div>
-          <!-- Friday -->
-          <div class="hours-row"><dt>Saturday</dt><dd>8:30 AM – 12 PM</dd></div>
-          <!-- Saturday -->
-          <div class="hours-row"><dt>Sunday</dt><dd>Closed</dd></div>
-          <!-- Sunday -->
-        </dl>
-      </div>
+      <table class="week">                                                              <!-- hours; today gets highlighted -->
+        <caption>Shop hours</caption>
+        <tr data-days="1"><th>Monday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="2"><th>Tuesday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="3"><th>Wednesday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="4"><th>Thursday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="5"><th>Friday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="6"><th>Saturday</th><td>8:30 AM to noon</td></tr>
+        <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
+      </table>
+      <iframe class="map" title="Map to New Windsor Auto Repair Center" loading="lazy" src="https://www.google.com/maps?q=New+Windsor+Auto+Repair+Center,+363+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
   </main>
 
-  <nav class="action-bar" aria-label="Quick actions">
-    <!-- Bar pinned to the bottom of phone screens -->
-    <a class="action-main" href="tel:+18455612222">Call the shop</a>
-    <!-- Starts a phone call -->
-    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=363+Windsor+Hwy+New+Windsor+NY+12553">Directions</a>
-    <!-- Opens directions in Maps -->
-  </nav>
-
-  <footer class="site-footer wrap">
-    <!-- Small print at the bottom -->
-    <p>© 2026 New Windsor Auto Repair Center · New Windsor, NY</p>
-    <!-- Business name line -->
-    <p>Concept by <a href="https://guerz.lol">Guerz</a> · Photos are illustrations</p>
-    <!-- Credit, plus an honest note that the photos aren't the shop's own -->
+  <footer class="foot">
+    <p>New Windsor Auto Repair Center, 363 Windsor Hwy, New Windsor, NY. Hours and reviews from Google; quotes are exact. The noise guide is general car knowledge, not a diagnosis: Carmine checks your car before any work.</p>
+    <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Hand tracking runs on your device.</p>
   </footer>
+
+  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for hand mode, never shown -->
+  <script src="js/noise.js?v=20261225a"></script>                                   <!-- the car, the sounds, the open badge -->
 </body>
 </html>
