@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">                                                       <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
-  <title>New Windsor Auto Repair Center | Concept by Guerz</title>             <!-- tab title -->
-  <meta name="description" content="Concept homepage for New Windsor Auto Repair Center, Carmine's shop at 363 Windsor Hwy in New Windsor, NY. Tell him what it sounds like; he explains it before any work starts."> <!-- search snippet -->
+  <title>New Windsor Auto Repair Center | Mechanic in New Windsor, NY (concept by Guerz)</title>             <!-- tab title -->
+  <meta name="description" content="Car making a noise? Carmine explains what's wrong before any work starts. Auto repair at 363 Windsor Hwy, New Windsor, NY. Call 845-561-2222."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"> <!-- condensed for the manual headings, Barlow to read -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
-    "name": "New Windsor Auto Repair Center",
+    "name": "New Windsor Auto Repair Center", "description": "Car making a noise? Carmine explains what's wrong before any work starts. Auto repair at 363 Windsor Hwy, New Windsor, NY. Call 845-561-2222.", "image": "https://nwauto.guerz.lol/images/og.jpg", "url": "https://nwauto.guerz.lol/",
     "telephone": "+1-845-561-2222",
     "address": { "@type": "PostalAddress", "streetAddress": "363 Windsor Hwy", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
     "geo": { "@type": "GeoCoordinates", "latitude": 41.459782, "longitude": -74.053458 },
@@ -24,9 +24,19 @@
     ]
   }
   </script> <!-- facts for search engines and maps -->
+  <link rel="canonical" href="https://nwauto.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="New Windsor Auto Repair Center | Mechanic in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Car making a noise? Carmine explains what's wrong before any work starts. Auto repair at 363 Windsor Hwy, New Windsor, NY. Call 845-561-2222."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://nwauto.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://nwauto.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A car drawn like a service manual"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the shop's official site. The car and its sounds are made in code, not recordings.</p> <!-- honest banner -->
+  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard shortcut past the header -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the shop's official site. The car and its sounds are made in code, not recordings.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">New Windsor <b>Auto Repair Center</b></a>        <!-- name -->
@@ -39,7 +49,7 @@
     <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>         <!-- phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: tap a part, hear the noise, read what it usually means -->
     <section class="hero" id="noise" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -60,7 +70,7 @@
         <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
       </div>
       <div class="bay">                                                              <!-- the drawing and the readout -->
-        <canvas id="car" aria-label="A car drawn like a service manual, with five parts marked. Pick a noise to hear it and see the part."></canvas>
+        <canvas role="img" id="car" aria-label="A car drawn like a service manual, with five parts marked. Pick a noise to hear it and see the part."></canvas>
         <div class="readout" id="readout" aria-live="polite">                        <!-- what the noise usually means -->
           <p class="readout-kicker" id="r-part">Pick a noise</p>
           <h2 id="r-title">He'll tell you what it is before he fixes it.</h2>
@@ -119,13 +129,13 @@
       </div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Shop hours</caption>
-        <tr data-days="1"><th>Monday</th><td>8:30 AM to 5 PM</td></tr>
-        <tr data-days="2"><th>Tuesday</th><td>8:30 AM to 5 PM</td></tr>
-        <tr data-days="3"><th>Wednesday</th><td>8:30 AM to 5 PM</td></tr>
-        <tr data-days="4"><th>Thursday</th><td>8:30 AM to 5 PM</td></tr>
-        <tr data-days="5"><th>Friday</th><td>8:30 AM to 5 PM</td></tr>
-        <tr data-days="6"><th>Saturday</th><td>8:30 AM to noon</td></tr>
-        <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
+        <tr data-days="1"><th scope="row">Monday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="2"><th scope="row">Tuesday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="3"><th scope="row">Wednesday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="4"><th scope="row">Thursday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="5"><th scope="row">Friday</th><td>8:30 AM to 5 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>8:30 AM to noon</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
       </table>
       <iframe class="map" title="Map to New Windsor Auto Repair Center" loading="lazy" src="https://www.google.com/maps?q=New+Windsor+Auto+Repair+Center,+363+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
@@ -136,7 +146,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for hand mode, never shown -->
-  <script src="js/noise.js?v=20261225a"></script>                                   <!-- the car, the sounds, the open badge -->
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for hand mode, never shown -->
+  <script src="js/noise.js?v=20261225c"></script>                                   <!-- the car, the sounds, the open badge -->
 </body>
 </html>
