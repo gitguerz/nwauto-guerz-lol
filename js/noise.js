@@ -8,7 +8,9 @@ const ctx = canvas.getContext('2d');                                 // its pen
 const hint = document.getElementById('hint');                        // the line that says what to do
 const handBtn = document.getElementById('hand-on');                  // "Point with my hand"
 const chips = [...document.querySelectorAll('.chip')];               // the five noise buttons
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // people who asked for less motion
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let motionPaused = prefersReduced;
+window.__nwautoMotionPaused = motionPaused;
 const R = { part: document.getElementById('r-part'), title: document.getElementById('r-title'), body: document.getElementById('r-body'), wait: document.getElementById('r-wait') }; // the readout's lines
 
 // The car lives in a 1000 x 420 drawing; it is scaled to fit the canvas.
@@ -23,10 +25,15 @@ let W = 0, H = 0, dpr = 1, s = 1, ox = 0, oy = 0;                    // canvas s
 let active = null, activeUntil = 0, wheelSpin = 0;                   // which part is playing, until when, wheel angle
 let fingerPt = null, dwellPart = null, dwellStart = 0;               // hand-mode pointer and how long it has rested on a part
 
-function size() {                                                    // fit to the canvas
-  const r = canvas.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); // CSS size, sharpness
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); // pixels
-  s = Math.min(W / 1000, (H * .84) / 420); ox = (W - 1000 * s) / 2; oy = 6; // scale the 1000 x 420 car into the top part, leaving room for the waveform
+function size() {                                                    // fit to the canvas without blank-frame flashes
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+  const bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+  if (canvas.width !== bw || canvas.height !== bh) {
+    canvas.width = bw; canvas.height = bh;
+  }
+  s = Math.min(W / 1000, (H * .84) / 420); ox = (W - 1000 * s) / 2; oy = 6;
 }
 const X = x => ox + x * s, Y = y => oy + y * s;                      // drawing units to canvas pixels
 
@@ -104,7 +111,8 @@ function play(key) {                                                 // play a p
   chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.part === key))); // mark the button
   R.part.textContent = `${p.n}. ${p.label}`; R.title.textContent = p.title; R.body.textContent = p.body; // explain
   R.wait.textContent = `${p.wait} Carmine checks yours before any work starts.`; // what happens if you wait, and the honest bit
-  hint.textContent = 'Try another, or call and describe yours.';     // next step
+  hint.textContent = 'Try another, or call and describe yours.';
+  window.dispatchEvent(new CustomEvent('nwauto:noise', { detail: { part: key } }));
 }
 
 // ---------- drawing ----------
@@ -141,7 +149,7 @@ function drawCar(t) {
   line([[530, 204], [530, 316]], 1.4); line([[300, 236], [880, 236]], 1.2); // door seam and body line
   ctx.setLineDash([5 * s, 5 * s]); line([[770, 198], [860, 206], [860, 252], [770, 252], [770, 198]], 1.3); ctx.setLineDash([]); // engine bay, dashed: hidden parts
   ctx.setLineDash([5 * s, 5 * s]); line([[660, 334], [760, 324]], 2); ctx.setLineDash([]); // the front axle under the car
-  const spinning = active && (active === 'tire' || active === 'cv' || active === 'pads' || active === 'rotor') && !still; // wheels turn for the driving noises
+  const spinning = active && (active === 'tire' || active === 'cv' || active === 'pads' || active === 'rotor') && !motionPaused; // wheels turn for the driving noises
   if (spinning) wheelSpin += .09;                                    // roll
   wheel(250, 320, wheelSpin, active === 'tire'); wheel(760, 320, wheelSpin, false); // both wheels
   ctx.fillStyle = '#13202a'; ctx.beginPath(); ctx.roundRect(X(782), Y(270), 26 * s, 34 * s, 5 * s); ctx.fill(); // the front brake caliper
@@ -149,14 +157,14 @@ function drawCar(t) {
 function drawParts(t) {                                              // the numbered callouts
   for (const [key, p] of Object.entries(PARTS)) {
     const hot = active === key, x = X(p.x), y = Y(p.y), r = 15 * Math.max(s, .8); // where, and how big on this screen (never too small to tap)
-    if (hot && !still) for (let k = 0; k < 2; k++) {                 // rings that spread out while it plays
+    if (hot && !motionPaused) for (let k = 0; k < 2; k++) {                 // rings that spread out while it plays
       const ph = ((t / 900) + k / 2) % 1;
       ctx.strokeStyle = `rgba(255,107,26,${1 - ph})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + ph * 34 * Math.max(s, .55), 0, 7); ctx.stroke();
     }
     const near = dwellPart === key;                                  // the hand is resting on it
     ctx.fillStyle = hot ? '#ff6b1a' : near ? '#ffd2b8' : '#fff'; ctx.strokeStyle = '#ff6b1a'; ctx.lineWidth = 3; // the marker
     ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = hot ? '#fff' : '#13202a'; ctx.font = `800 ${Math.round(r * 1.15)}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.n, x, y + 1); // its number
+    ctx.fillStyle = hot ? '#fff' : '#13202a'; ctx.font = `800 ${Math.round(r * 1.15)}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.n, x, y + 1); // its number
     if (near) {                                                      // a ring that fills while the hand waits
       ctx.strokeStyle = '#13202a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r + 6, -Math.PI / 2, -Math.PI / 2 + Math.min(1, (performance.now() - dwellStart) / 700) * Math.PI * 2); ctx.stroke();
     }
@@ -189,46 +197,94 @@ canvas.addEventListener('click', e => { const r = canvas.getBoundingClientRect()
 chips.forEach(c => c.addEventListener('click', () => {               // or a noise button
   play(c.dataset.part);                                              // play it
   const r = document.getElementById('readout').getBoundingClientRect(); // on a phone the explanation can be below the screen
-  if (r.bottom > innerHeight) document.getElementById('readout').scrollIntoView({ block: 'end', behavior: still ? 'auto' : 'smooth' }); // bring it into view
+  if (r.bottom > innerHeight) document.getElementById('readout').scrollIntoView({ block: 'end', behavior: motionPaused ? 'auto' : 'smooth' }); // bring it into view
 }));
 
-// ---------- hand tracking: point and hold ----------
-let landmarker = null, camOn = false;                                // hand model and camera state
-handBtn.addEventListener('click', async () => {                      // "Point with my hand"
-  if (camOn) { stopCam(); return; }                                  // pressing again turns it off
-  audio();                                                           // this tap also unlocks sound for later
-  handBtn.textContent = 'Starting camera…';                          // working on it
+// ---------- hand tracking: point and hold (hardened instant shutoff) ----------
+let landmarker = null, camOn = false, activeStream = null, camSession = 0, watchRaf = 0;
+
+function stopStream(stream) {
+  if (!stream) return;
+  stream.getTracks().forEach(t => {
+    try { t.enabled = false; t.stop(); } catch (_) {}
+  });
+}
+
+function stopCam() {
+  camSession++;
+  camOn = false;
+  if (watchRaf) { cancelAnimationFrame(watchRaf); watchRaf = 0; }
+  fingerPt = null; dwellPart = null;
+  const v = document.getElementById('cam');
+  stopStream(activeStream);
+  activeStream = null;
+  if (v) {
+    stopStream(v.srcObject);
+    try { v.pause(); } catch (_) {}
+    v.srcObject = null;
+  }
+  handBtn.textContent = 'Point with my hand';
+  handBtn.setAttribute('aria-pressed', 'false');
+}
+
+handBtn.addEventListener('click', async () => {
+  if (camOn || activeStream || handBtn.getAttribute('aria-pressed') === 'true') {
+    stopCam();
+    return;
+  }
+  const mySession = ++camSession;
+  audio();
+  handBtn.textContent = 'Starting camera…';
+  handBtn.setAttribute('aria-pressed', 'true');
   try {
-    const video = document.getElementById('cam');                    // hidden video
-    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } }); // front camera
-    await video.play();                                              // start the feed
-    if (!landmarker) {                                               // load the hand model once
-      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'); // MediaPipe
-      const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
-      landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
+    const video = document.getElementById('cam');
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
+    if (mySession !== camSession) { stopStream(stream); return; }
+    activeStream = stream;
+    video.srcObject = stream;
+    await video.play();
+    if (mySession !== camSession) { stopCam(); return; }
+    if (!landmarker) {
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      landmarker = await vision.HandLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' },
+        runningMode: 'VIDEO',
+        numHands: 1
+      });
     }
-    camOn = true; handBtn.textContent = 'Turn camera off'; // on
-    hint.textContent = 'Point at a number and hold still.';          // new instruction
-    watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera or no permission
+    if (mySession !== camSession) { stopCam(); return; }
+    camOn = true;
+    handBtn.textContent = 'Turn camera off';
+    handBtn.setAttribute('aria-pressed', 'true');
+    hint.textContent = 'Point at a number and hold still.';
+    watch(video, mySession);
+  } catch (err) {
+    if (mySession === camSession) {
+      stopCam();
+      handBtn.textContent = 'Camera unavailable';
+      hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.';
+    }
+  }
 });
-function watch(video) {                                              // follow the index finger
-  if (!camOn) return;
-  const res = landmarker.detectForVideo(video, performance.now());   // find the hand
-  const h = res.landmarks && res.landmarks[0];                       // first hand
-  if (h) {
-    fingerPt = { x: (1 - h[8].x) * W, y: h[8].y * H };               // index fingertip, mirrored, over the drawing
-    const k = partAt(fingerPt.x, fingerPt.y);                        // what it's on
-    if (k !== dwellPart) { dwellPart = k; dwellStart = performance.now(); } // started resting on something new
-    else if (k && performance.now() - dwellStart > 700 && active !== k) { play(k); dwellStart = performance.now() + 2500; } // held long enough: play it, then wait before repeating
-  } else { fingerPt = null; dwellPart = null; }                      // no hand
-  requestAnimationFrame(() => watch(video));                         // next frame
+
+function watch(video, mySession) {
+  if (!camOn || mySession !== camSession) return;
+  if (video.readyState >= 2) {
+    const res = landmarker.detectForVideo(video, performance.now());
+    const h = res.landmarks && res.landmarks[0];
+    if (h) {
+      fingerPt = { x: (1 - h[8].x) * W, y: h[8].y * H };
+      const k = partAt(fingerPt.x, fingerPt.y);
+      if (k !== dwellPart) { dwellPart = k; dwellStart = performance.now(); }
+      else if (k && performance.now() - dwellStart > 700 && active !== k) { play(k); dwellStart = performance.now() + 2500; }
+    } else { fingerPt = null; dwellPart = null; }
+  }
+  watchRaf = requestAnimationFrame(() => watch(video, mySession));
 }
-function stopCam() {                                                 // camera off
-  camOn = false; fingerPt = null; dwellPart = null; const v = document.getElementById('cam');
-  if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.textContent = 'Point with my hand'; // back to start
-}
+
+addEventListener('pagehide', stopCam);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); });
 
 // ---------- open now, and today's row ----------
 (function openState() {
@@ -242,3 +298,37 @@ function stopCam() {                                                 // camera o
 
 size(); addEventListener('resize', () => { if (canvas.getBoundingClientRect().width !== W) size(); }); // fit, refit when the width changes
 requestAnimationFrame(frame);                                        // go
+
+
+// ---------- mobile menu drawer & synced pause-motion toggle ----------
+(function wireControls() {
+  const menuBtn = document.getElementById('menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  if (menuBtn && drawer) {
+    const setOpen = open => {
+      drawer.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    };
+    menuBtn.addEventListener('click', () => setOpen(drawer.hidden));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); menuBtn.focus(); }
+    });
+  }
+
+  const motionBtns = [...document.querySelectorAll('[data-motion-toggle]')];
+  const syncMotionUI = () => {
+    motionBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(motionPaused));
+      btn.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+    });
+  };
+  syncMotionUI();
+  motionBtns.forEach(btn => btn.addEventListener('click', () => {
+    motionPaused = !motionPaused;
+    window.__nwautoMotionPaused = motionPaused;
+    syncMotionUI();
+    window.dispatchEvent(new CustomEvent('nwauto:motion', { detail: { paused: motionPaused } }));
+  }));
+})();

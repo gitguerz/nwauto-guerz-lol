@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"> <!-- condensed for the manual headings, Barlow to read -->
-  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet"> <!-- condensed for the manual headings, Barlow to read -->
+  <link rel="stylesheet" href="styles.css?v=20261226a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,45 +39,77 @@
   <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the shop's official site. The car and its sounds are made in code, not recordings.</p></aside> <!-- honest banner -->
 
   <header class="top">
-    <a class="brand" href="#main">New Windsor <b>Auto Repair Center</b></a>        <!-- name -->
+    <a class="brand" href="#main">New Windsor <b>Auto Repair</b></a>
     <nav class="nav" aria-label="Main">
       <a href="#noise">What's that noise?</a>
       <a href="#fix">What he fixes</a>
+      <a href="#reviews">Reviews</a>
       <a href="#visit">Hours &amp; visit</a>
     </nav>
-    <p class="open-badge" id="open-badge">Open Mon to Sat</p>                     <!-- the script turns this into open or closed -->
-    <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>         <!-- phone -->
+    <p class="open-badge" id="open-badge">Open Mon to Sat</p>
+    <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
+    <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
   </header>
+
+  <div class="drawer" id="mobile-drawer" hidden>
+    <nav class="drawer-nav" aria-label="Mobile menu">
+      <a href="#noise">What's that noise?</a>
+      <a href="#fix">What he fixes</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Hours &amp; visit</a>
+    </nav>
+    <div class="drawer-actions">
+      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
+      <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>
+    </div>
+  </div>
 
   <main id="main" tabindex="-1">
     <!-- HERO: tap a part, hear the noise, read what it usually means -->
     <section class="hero" id="noise" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <p class="manual-tag">Shop Manual <span>·</span> 363 Windsor Hwy <span>·</span> Est. 37+ Yrs</p>
         <h1 id="hero-title">What's that noise?</h1>
-        <p class="hint" id="hint">Tap a part on the car to hear it. Sound on.</p>  <!-- what to do -->
-        <div class="chips" role="group" aria-label="Pick a noise">                 <!-- the same five noises, as buttons -->
-          <button type="button" class="chip" data-part="pads">Squeal when braking</button>
-          <button type="button" class="chip" data-part="rotor">Grinding when braking</button>
-          <button type="button" class="chip" data-part="cv">Clicking on turns</button>
-          <button type="button" class="chip" data-part="starter">Click, won't start</button>
-          <button type="button" class="chip" data-part="tire">Thump that speeds up</button>
+        <p class="hint" id="hint">Tap a part on the car to hear it. Sound on.</p>
+        <div class="chips" role="group" aria-label="Pick a noise">
+          <button type="button" class="chip" data-part="pads" aria-pressed="false"><span class="chip-num">01</span>Squeal when braking</button>
+          <button type="button" class="chip" data-part="rotor" aria-pressed="false"><span class="chip-num">02</span>Grinding when braking</button>
+          <button type="button" class="chip" data-part="cv" aria-pressed="false"><span class="chip-num">03</span>Clicking on turns</button>
+          <button type="button" class="chip" data-part="starter" aria-pressed="false"><span class="chip-num">04</span>Click, won't start</button>
+          <button type="button" class="chip" data-part="tire" aria-pressed="false"><span class="chip-num">05</span>Thump that speeds up</button>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn btn-line" id="hand-on">Point with my hand</button> <!-- camera -->
-          <a class="btn btn-orange" href="tel:+18455612222">Describe it to Carmine</a>       <!-- the real action -->
+          <button type="button" class="btn btn-line" id="hand-on" aria-pressed="false">Point with my hand</button>
+          <a class="btn btn-orange" href="tel:+18455612222">Describe it to Carmine</a>
         </div>
         <p class="lede">Carmine explains what's wrong and what it takes before he starts on your car. Start here: find the sound yours is making.</p>
-        <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+        <p class="privacy">No data is collected from your camera—video stays 100% on your device and turns off immediately when you click off.</p>
       </div>
-      <div class="bay">                                                              <!-- the drawing and the readout -->
-        <canvas role="img" id="car" aria-label="A car drawn like a service manual, with five parts marked. Pick a noise to hear it and see the part."></canvas>
-        <div class="readout" id="readout" aria-live="polite">                        <!-- what the noise usually means -->
-          <p class="readout-kicker" id="r-part">Pick a noise</p>
+      <div class="bay">
+        <div class="plate">
+          <div class="plate-bar">
+            <span><strong>FIG. 01–05</strong> · Acoustic Diagnostic Plate</span>
+            <span>Web Audio Synth</span>
+          </div>
+          <canvas role="img" id="car" aria-label="A car drawn like a service manual, with five parts marked. Pick a noise to hear it and see the part."></canvas>
+        </div>
+        <div class="readout" id="readout" aria-live="polite">
+          <p class="readout-kicker" id="r-part">Ready · Pick a noise</p>
           <h2 id="r-title">He'll tell you what it is before he fixes it.</h2>
           <p id="r-body">Five common sounds are marked on the car. Each one plays a rough version of the noise and says what usually causes it.</p>
           <p class="readout-wait" id="r-wait"></p>
         </div>
       </div>
+    </section>
+
+    <section class="spec-strip" aria-label="Shop credentials">
+      <ul class="spec-list">
+        <li><strong>37+ Years in New Windsor</strong><span>Established neighborhood bay</span></li>
+        <li><strong>Owner-Operated by Carmine</strong><span>Direct talk, no service-desk runaround</span></li>
+        <li><strong>Explain-First Diagnostics</strong><span>Know the issue before work starts</span></li>
+        <li><strong>Engines, Brakes &amp; Tires</strong><span>Daily drivers, rebuilds, even scooters</span></li>
+      </ul>
     </section>
 
     <!-- THE PROMISE, in a customer's exact words -->
@@ -91,6 +123,8 @@
 
     <!-- WHAT HE FIXES -->
     <section class="fix" id="fix" aria-labelledby="fix-title">
+      <div class="fix-inner">
+      <p class="section-kicker">Service Index · Full Mechanical Bay</p>
       <h2 id="fix-title">What he fixes</h2>
       <ol class="manual">                                                             <!-- a service manual's contents page -->
         <li><b>Diagnosis</b><span>Find the real problem first, then explain it to you</span></li>
@@ -101,10 +135,13 @@
         <li><b>Maintenance</b><span>Oil, filters and the rest of the list</span></li>
       </ol>
       <p class="fix-note">Every job uses top-quality parts. Call for a quote before you bring it in.</p>
+      </div>
     </section>
 
     <!-- REVIEWS: exact words, honest count -->
-    <section class="reviews" aria-labelledby="reviews-title">
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-inner">
+      <p class="section-kicker">Customer Repair Tickets · Google Reviews</p>
       <h2 id="reviews-title">From the people who keep coming back</h2>
       <p class="count"><b>17 of 25</b> Google reviews give five stars.</p>
       <div class="tickets">
@@ -114,19 +151,24 @@
         <blockquote class="ticket"><p>"Very reputable and honest……Great Mechanic"</p><cite>Carol H., Google review</cite></blockquote>
       </div>
       <a class="more" href="https://www.google.com/maps?cid=10053462340650113517">Read every review on Google</a>
+      </div>
     </section>
 
     <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-inner">
+      <div class="visit-grid">
       <div>
+        <p class="section-kicker">Route 32 · New Windsor, NY</p>
         <h2 id="visit-title">Bring it in</h2>
         <p class="addr">363 Windsor Hwy<br>New Windsor, NY 12553</p>
-        <p>Call first and tell him what it's doing. The noise you heard up top is a good place to start.</p>
+        <p class="visit-note">Call first and tell him what it's doing. The noise you heard up top is a good place to start.</p>
         <div class="visit-actions">
           <a class="btn btn-orange" href="tel:+18455612222">Call 845-561-2222</a>
           <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=New+Windsor+Auto+Repair+Center,+363+Windsor+Hwy,+New+Windsor,+NY">Directions</a>
         </div>
       </div>
+      <div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Shop hours</caption>
         <tr data-days="1"><th scope="row">Monday</th><td>8:30 AM to 5 PM</td></tr>
@@ -137,7 +179,11 @@
         <tr data-days="6"><th scope="row">Saturday</th><td>8:30 AM to noon</td></tr>
         <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
       </table>
+      <p class="hours-note">Hours per Google listing—call 845-561-2222 ahead to confirm bay availability or Saturday drop-off.</p>
+      </div>
       <iframe class="map" title="Map to New Windsor Auto Repair Center" loading="lazy" src="https://www.google.com/maps?q=New+Windsor+Auto+Repair+Center,+363+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
+      </div>
+      </div>
     </section>
   </main>
 
@@ -147,6 +193,7 @@
   </footer>
 
   <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for hand mode, never shown -->
-  <script src="js/noise.js?v=20261225c"></script>                                   <!-- the car, the sounds, the open badge -->
+  <script src="js/noise.js?v=20261226a"></script>
+  <script type="module" src="js/splat-garage.js?v=20261226a"></script>                                   <!-- the car, the sounds, the open badge -->
 </body>
 </html>
